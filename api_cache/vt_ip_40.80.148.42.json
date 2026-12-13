@@ -1,0 +1,21 @@
+{
+  "data": {
+    "id": "40.80.148.42",
+    "type": "ip-address",
+    "attributes": {
+      "recorded_demo": true,
+      "reputation": -15,
+      "tags": [
+        "scanner",
+        "web-server-exploit"
+      ],
+      "country": "US",
+      "last_analysis_stats": {
+        "malicious": 15,
+        "suspicious": 0,
+        "undetected": 62,
+        "harmless": 0
+      }
+    }
+  }
+}

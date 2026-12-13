@@ -1,0 +1,26 @@
+[+] источник 1: логи Suricata /data/gogi4x4/projects/dz-piton/threat-monitor-19-12/logs/eve.json
+    событий: 4145, алертов: 1360, dns-beaconing хостов: 1
+[+] источник 2 (NVD/nvd_cache): CVE-2012-3152 -> CVSS 9.1 CRITICAL
+[+] источник 2 (NVD/nvd_cache): CVE-2014-6271 -> CVSS 9.8 CRITICAL
+[+] источник 2 (NVD/nvd_cache): CVE-2015-1635 -> CVSS 9.8 CRITICAL
+[+] источник 3 (VT/vt_demo_cache): 40.80.148.42 -> malicious=15 tags=['scanner', 'web-server-exploit']
+[+] источник 3 (VT/vt_demo_cache): 85.93.16.47 -> malicious=2 tags=['tor']
+[+] источник 3 (VT/vt_demo_cache): 85.93.4.54 -> malicious=3 tags=['tor']
+[+] источник 3 (VT/vt_demo_cache): 85.93.43.236 -> malicious=2 tags=['tor']
+
+=== реагирование ===
+[BLOCK] имитация: iptables -A INPUT -s 40.80.148.42 -j DROP | причина: атака по CVE-2014-6271 (CVSS 9.8 CRITICAL) — сигнатура: ET WEB_SERVER Possible CVE-2014-6271 Attempt
+[NOTIFY] Блокировка 40.80.148.42: атака по CVE-2014-6271 (CVSS 9.8 CRITICAL) — сигнатура: ET WEB_SERVER Possible CVE-2014-6271 Attempt
+[BLOCK] имитация: iptables -A INPUT -s 192.168.250.20 -j DROP | причина: DNS-beaconing: хост 192.168.250.20 опрашивал rev2.globalrootservers.net 32 раз (паттерн flood, макс. всплеск 32, медианный интервал 7e-06 c)
+[NOTIFY] DNS-beaconing: хост 192.168.250.20 опрашивал rev2.globalrootservers.net 32 раз (паттерн flood, макс. всплеск 32, медианный интервал 7e-06 c)
+[BLOCK] имитация: iptables -A INPUT -s 85.93.16.47 -j DROP | причина: VirusTotal: 2 детектов, теги ['tor']
+[NOTIFY] Внешний IP 85.93.16.47: VirusTotal: 2 детектов, теги ['tor']
+[BLOCK] имитация: iptables -A INPUT -s 85.93.4.54 -j DROP | причина: VirusTotal: 3 детектов, теги ['tor']
+[NOTIFY] Внешний IP 85.93.4.54: VirusTotal: 3 детектов, теги ['tor']
+[BLOCK] имитация: iptables -A INPUT -s 85.93.43.236 -j DROP | причина: VirusTotal: 2 детектов, теги ['tor']
+[NOTIFY] Внешний IP 85.93.43.236: VirusTotal: 2 детектов, теги ['tor']
+[+] график: /data/gogi4x4/projects/dz-piton/threat-monitor-19-12/threat_report.png
+[+] отчёт: /data/gogi4x4/projects/dz-piton/threat-monitor-19-12/report.json
+[+] отчёт: /data/gogi4x4/projects/dz-piton/threat-monitor-19-12/report.csv
+
+[итог] угроз: 1361, реагирований: 10, режим: demo

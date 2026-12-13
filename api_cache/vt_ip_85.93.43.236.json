@@ -1,0 +1,20 @@
+{
+  "data": {
+    "id": "85.93.43.236",
+    "type": "ip-address",
+    "attributes": {
+      "recorded_demo": true,
+      "reputation": -2,
+      "tags": [
+        "tor"
+      ],
+      "country": "RO",
+      "last_analysis_stats": {
+        "malicious": 2,
+        "suspicious": 0,
+        "undetected": 75,
+        "harmless": 0
+      }
+    }
+  }
+}
